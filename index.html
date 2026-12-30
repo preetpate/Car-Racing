@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#090e15" />
   <title>Pre-Racing Track</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.js" } }
   </script>
@@ -67,6 +67,11 @@
     <section id="pause" class="overlay hidden"><div class="overlay-box"><div class="eyebrow"><span></span> RACE SUSPENDED</div><h2>TAKE A<br><em>BREATHER.</em></h2><button class="primary" id="resume">BACK TO RACE <b>→</b></button><button class="outline" id="restart">RESTART EVENT</button><button class="outline" id="quit">QUIT TO MENU</button></div></section>
     <section id="results" class="overlay hidden"><div class="overlay-box"><div class="eyebrow"><span></span> EVENT COMPLETE</div><h2 id="resultTitle">RACE<br><em>FINISHED.</em></h2><p id="resultText">FINAL POSITION · 1ST</p><button class="primary" id="raceAgain">RACE AGAIN <b>→</b></button><button class="outline" id="resultMenu">MAIN MENU</button></div></section>
     <div id="soundToggle" class="sound-toggle">♪ <span>SOUND ON</span></div>
+    <div class="rotate-overlay" id="rotateOverlay">
+      <div class="rotate-icon"></div>
+      <h3>ROTATE YOUR PHONE</h3>
+      <p>Play <b>Pre-Racing Track</b> in landscape mode for the best experience.</p>
+    </div>
   </main>
   <script>
     const reportStartupError = message => {
@@ -77,6 +82,6 @@
     window.addEventListener('error', event => reportStartupError(`${event.filename || ''}:${event.lineno || ''}:${event.colno || ''} ${event.message || event.error?.stack || 'Unknown JavaScript error'}`));
     window.addEventListener('unhandledrejection', event => reportStartupError(event.reason?.stack || event.reason?.message || event.reason || 'Module load failed'));
   </script>
-  <script type="module" src="game.js?v=12"></script>
+  <script type="module" src="game.js?v=13"></script>
 </body>
 </html>
