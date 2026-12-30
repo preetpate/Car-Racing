@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#090e15" />
   <title>Pre-Racing Track</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.js" } }
   </script>
@@ -51,7 +51,7 @@
         <div class="touch-right">
           <div class="touch-sub">
             <button type="button" class="touch-btn sub nitro" data-key="ShiftLeft">N2O</button>
-            <button type="button" class="touch-btn sub" data-key="Space">DRIFT</button>
+            <button type="button" class="touch-btn sub drift-toggle" id="touchDriftBtn">DRIFT</button>
             <button type="button" class="touch-btn sub cam" id="touchCamBtn">CAM</button>
           </div>
           <div class="touch-pedals">
@@ -82,6 +82,6 @@
     window.addEventListener('error', event => reportStartupError(`${event.filename || ''}:${event.lineno || ''}:${event.colno || ''} ${event.message || event.error?.stack || 'Unknown JavaScript error'}`));
     window.addEventListener('unhandledrejection', event => reportStartupError(event.reason?.stack || event.reason?.message || event.reason || 'Module load failed'));
   </script>
-  <script type="module" src="game.js?v=13"></script>
+  <script type="module" src="game.js?v=14"></script>
 </body>
 </html>

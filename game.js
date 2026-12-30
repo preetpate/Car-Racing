@@ -3673,6 +3673,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => (keys[e.code] = false));
 
 // Multi-touch mobile driving controls (maps directly into keyboard state!)
+let touchDriftToggle = false;
 document.querySelectorAll('.touch-btn[data-key]').forEach(btn => {
   const code = btn.dataset.key;
   const press = e => {
@@ -3690,14 +3691,24 @@ document.querySelectorAll('.touch-btn[data-key]').forEach(btn => {
   btn.addEventListener('pointerdown', press);
   btn.addEventListener('pointerup', release);
   btn.addEventListener('pointercancel', release);
-  btn.addEventListener('pointerleave', release);
 });
+// Tap-to-toggle DRIFT button on mobile (easy to use with one right thumb!)
+const touchDriftBtn = $('touchDriftBtn');
+if (touchDriftBtn) {
+  touchDriftBtn.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    touchDriftToggle = !touchDriftToggle;
+    keys.Space = touchDriftToggle;
+    touchDriftBtn.classList.toggle('active', touchDriftToggle);
+    showToast(touchDriftToggle ? 'DRIFT MODE ON' : 'DRIFT MODE OFF');
+  });
+}
 const touchCamBtn = $('touchCamBtn');
 if (touchCamBtn) {
   touchCamBtn.addEventListener('pointerdown', e => {
     e.preventDefault();
-    cameraMode = cameraMode === 'chase' ? 'cockpit' : 'chase';
-    showToast(cameraMode === 'chase' ? 'CHASE CAMERA' : 'COCKPIT CAMERA');
+    cameraMode = cameraMode === 'chase' ? 'hood' : cameraMode === 'hood' ? 'far' : 'chase';
+    showToast(cameraMode === 'chase' ? 'CHASE CAMERA' : cameraMode === 'hood' ? 'HOOD CAMERA' : 'FAR CAMERA');
   });
 }
 
@@ -4465,16 +4476,19 @@ function updateCamera(dt) {
   const shakeAmt = shake * 0.2 + speedShake;
 
   let targetFov = 60;
-  if (cameraMode === 'cockpit') {
-    const eye = _vecB.set(0, 1.06, -0.05).applyMatrix4(player.matrixWorld);
+  if (cameraMode === 'cockpit' || cameraMode === 'hood') {
+    // Clean unobstructed hood/roof view just ahead of the tinted windshield (no helmet/glass clipping!)
+    const eye = _vecB.set(0, 1.38, -0.78).applyMatrix4(player.matrixWorld);
     camera.position.copy(eye);
-    camera.position.x += (Math.random() - 0.5) * shakeAmt * 0.14;
-    _lookTarget.copy(player.position).addScaledVector(_vecA, 18).add(new THREE.Vector3(0, 0.95, 0));
+    camera.position.x += (Math.random() - 0.5) * shakeAmt * 0.1;
+    _lookTarget.copy(player.position).addScaledVector(_vecA, 24);
+    _lookTarget.y += 1.05;
     camera.lookAt(_lookTarget);
     targetFov = 68 + (isBoosting ? 5 : 0);
   } else {
-    _camDesired.copy(player.position).addScaledVector(_vecA, -cameraDistance);
-    _camDesired.y += 2.65;
+    const dist = cameraMode === 'far' ? Math.max(cameraDistance, 10.6) : cameraDistance;
+    _camDesired.copy(player.position).addScaledVector(_vecA, -dist);
+    _camDesired.y += cameraMode === 'far' ? 3.55 : 2.65;
     camera.position.lerp(_camDesired, 1 - Math.exp(-5.2 * Math.max(dt, 0.016)));
     camera.position.x += (Math.random() - 0.5) * shakeAmt;
     _lookTarget.copy(player.position).addScaledVector(_vecA, 7.5);
